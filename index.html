@@ -8,7 +8,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
@@ -27,21 +27,667 @@
     }
   </script>
   <style>
+    :root {
+      --bg-base: #060a13;
+      --grid-line: rgba(30, 41, 59, 0.35);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --accent-border: rgba(56, 189, 248, 0.35);
+    }
+    [data-theme="grafana"] {
+      --bg-base: #040d0a;
+      --grid-line: rgba(16, 185, 129, 0.16);
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.12);
+      --accent-border: rgba(16, 185, 129, 0.35);
+    }
+    [data-theme="terraform"] {
+      --bg-base: #0b0714;
+      --grid-line: rgba(168, 85, 247, 0.18);
+      --accent: #a855f7;
+      --accent-soft: rgba(168, 85, 247, 0.12);
+      --accent-border: rgba(168, 85, 247, 0.35);
+    }
+
     body {
-      background-color: #060a13;
+      background-color: var(--bg-base);
       color: #e2e8f0;
+      transition: background-color 0.3s ease;
     }
     .grid-bg {
-      background-image: linear-gradient(to right, rgba(30, 41, 59, 0.35) 1px, transparent 1px),
-                        linear-gradient(to bottom, rgba(30, 41, 59, 0.35) 1px, transparent 1px);
-      background-size: 40px 40px;
+      background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 36px 36px;
     }
+    .accent-text { color: var(--accent); }
+    .accent-bg { background-color: var(--accent); }
+    .accent-soft-bg { background-color: var(--accent-soft); }
+    .accent-border { border-color: var(--accent-border); }
+
+    @keyframes pulse-line {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+    .pipeline-connector {
+      animation: pulse-line 2s infinite;
+    }
+
     @media print {
       body { background: #ffffff !important; color: #0f172a !important; }
-      header, #terminal-card, #skill-filters, #toast { display: none !important; }
+      header, #terminal-card, #pipeline-section, #skill-filters, #toast, #telemetry-bar { display: none !important; }
       .bg-slate-900\/70, .bg-slate-900 { background: #f8fafc !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
       .text-slate-300, .text-slate-400 { color: #334155 !important; }
     }
   </style>
 </head>
-<body class="antialiased selection:bg
+<body data-theme="k8s" class="antialiased selection:bg-sky-500/30 selection:text-sky-200 grid-bg">
+
+  <!-- Top Live SRE Telemetry Strip -->
+  <div id="telemetry-bar" class="bg-slate-950 border-b border-slate-800/90 text-[11px] font-mono text-slate-400">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-8 flex items-center justify-between overflow-x-auto whitespace-nowrap gap-6">
+      <div class="flex items-center gap-4">
+        <span class="flex items-center gap-1.5 text-emerald-400">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          ALL SYSTEMS OPERATIONAL
+        </span>
+        <span class="text-slate-700">|</span>
+        <span>CLUSTER: <strong class="text-slate-200">gke-prod-eu-central1</strong></span>
+        <span class="hidden sm:inline text-slate-700">|</span>
+        <span class="hidden sm:inline">UPTIME: <strong class="text-emerald-400">99.99%</strong></span>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="text-slate-500">THEME:</span>
+        <button onclick="setTheme('k8s', this)" class="theme-btn px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40 cursor-pointer">K8s Blue</button>
+        <button onclick="setTheme('grafana', this)" class="theme-btn px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800 hover:text-emerald-300 cursor-pointer">Grafana Green</button>
+        <button onclick="setTheme('terraform', this)" class="theme-btn px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800 hover:text-purple-300 cursor-pointer">Terraform Purple</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-slate-950/85 border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 font-mono text-sm font-semibold text-white">
+        <span class="px-1.5 py-0.5 rounded accent-soft-bg accent-text border accent-border text-xs">SDE-3</span>
+        <span>wajahat<span class="accent-text">@</span>devops:~#</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#pipeline-section" class="hover:text-white transition">CI/CD Pipeline</a>
+        <a href="#skills" class="hover:text-white transition">Stack</a>
+        <a href="#experience" class="hover:text-white transition">Experience</a>
+        <a href="#architecture" class="hover:text-white transition">Architecture</a>
+        <a href="#credentials" class="hover:text-white transition">Credentials</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="copyEmail()" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-medium text-slate-200 transition flex items-center gap-1.5 cursor-pointer">
+          <svg class="w-3.5 h-3.5 accent-text" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          <span>Copy Email</span>
+        </button>
+        <a href="Wajahat_Lateef_Resume.pdf" target="_blank" class="px-3.5 py-1.5 rounded-lg accent-bg hover:opacity-90 text-slate-950 text-xs font-bold transition">
+          Resume PDF
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-24 space-y-24">
+
+    <!-- Hero Section -->
+    <section class="grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full accent-soft-bg border accent-border accent-text text-xs font-mono">
+          <span>AWS Certified Solutions Architect</span>
+          <span class="text-slate-600">•</span>
+          <span>Kubernetes &amp; Multi-Cloud</span>
+          <span class="text-slate-600">•</span>
+          <span>MLOps &amp; AI Automation</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight">
+          Wajahat Lateef
+          <span class="block text-xl sm:text-2xl font-semibold accent-text mt-2">
+            Senior DevOps &amp; MLOps Engineer | Cloud Platform Engineering
+          </span>
+        </h1>
+
+        <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+          Architecting, automating, and operating resilient multi-cloud infrastructure across
+          <strong class="text-white">AWS, GCP, and Microsoft Azure</strong>. Specialized in production
+          <strong class="text-white">Kubernetes (EKS &amp; GKE)</strong>, <strong class="text-white">Terraform &amp; GitOps</strong>,
+          <strong class="text-white">AI-driven DevOps automation</strong>, and scalable
+          <strong class="text-white">MLOps pipelines</strong>.
+        </p>
+
+        <!-- SRE Metrics Cards -->
+        <div class="grid grid-cols-3 gap-4 pt-2 max-w-lg">
+          <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800">
+            <div class="text-2xl font-bold text-white font-mono">7+ Yrs</div>
+            <div class="text-xs text-slate-400 mt-0.5">Production Cloud &amp; K8s</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800">
+            <div class="text-2xl font-bold text-emerald-400 font-mono">-70%</div>
+            <div class="text-xs text-slate-400 mt-0.5">VPC Data Transfer Cost</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800">
+            <div class="text-2xl font-bold accent-text font-mono">0-Downtime</div>
+            <div class="text-xs text-slate-400 mt-0.5">GitOps Release Pipelines</div>
+          </div>
+        </div>
+
+        <!-- Links -->
+        <div class="flex flex-wrap items-center gap-3 pt-2 text-sm">
+          <a href="mailto:wajahatlatef@gmail.com" class="px-4 py-2.5 rounded-lg bg-white text-slate-950 font-semibold hover:bg-slate-200 transition">
+            wajahatlatef@gmail.com
+          </a>
+          <a href="https://linkedin.com/in/wajahatlateef-5a9308160" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-medium transition">
+            LinkedIn ↗
+          </a>
+          <a href="https://github.com/wajahatlateef" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-medium transition">
+            GitHub ↗
+          </a>
+          <a href="https://stackoverflow.com/users/10818997" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-medium transition">
+            StackOverflow ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive CLI Terminal Card -->
+      <div id="terminal-card" class="lg:col-span-5">
+        <div class="rounded-2xl bg-slate-900/95 border border-slate-800 shadow-2xl overflow-hidden">
+          <div class="px-4 py-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+            </div>
+            <span class="text-xs font-mono text-slate-400">zsh — sre-console</span>
+            <span class="text-[10px] font-mono text-emerald-400">CONNECTED</span>
+          </div>
+
+          <div class="p-3 border-b border-slate-800/80 flex flex-wrap gap-1.5 bg-slate-950/50">
+            <button onclick="runCommand('k8s', this)" class="cmd-btn px-2.5 py-1 rounded accent-soft-bg accent-text border accent-border text-[11px] font-mono cursor-pointer">kubectl get nodes</button>
+            <button onclick="runCommand('tf', this)" class="cmd-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-mono hover:border-slate-500 cursor-pointer">terraform plan</button>
+            <button onclick="runCommand('argocd', this)" class="cmd-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-mono hover:border-slate-500 cursor-pointer">argocd app sync</button>
+            <button onclick="runCommand('mlops', this)" class="cmd-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-mono hover:border-slate-500 cursor-pointer">mlops --status</button>
+          </div>
+
+          <pre id="terminal-output" class="p-5 font-mono text-xs text-slate-300 leading-relaxed overflow-x-auto min-h-[250px]">$ kubectl get nodes --all-clusters
+CLUSTER             CLOUD   STATUS   WORKLOADS
+-------             -----   ------   ---------
+zoom-gke-prod       GCP     Ready    Microservices + AI Agents
+zoom-eks-core       AWS     Ready    High-Throughput Core APIs
+hiver-eks-prod      AWS     Ready    Customer SaaS Workloads
+cb-mlops-gke        GCP     Ready    Kubeflow + MLflow Pipelines
+
+> Zero-downtime rolling updates: ACTIVE</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive CI/CD & GitOps Pipeline Visualizer -->
+    <section id="pipeline-section" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <div class="text-xs font-mono accent-text uppercase tracking-wider mb-1">Interactive DevOps Workflow</div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">End-to-End CI/CD &amp; DevSecOps Pipeline</h2>
+        </div>
+        <button onclick="simulatePipeline()" id="run-pipe-btn" class="px-4 py-2 rounded-lg accent-bg text-slate-950 font-mono text-xs font-bold hover:opacity-90 transition cursor-pointer self-start">
+          ▶ Trigger Pipeline Run
+        </button>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-slate-900/75 border border-slate-800 space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 items-center font-mono text-xs">
+          <div id="stage-0" class="pipe-stage p-4 rounded-xl bg-slate-950 border border-emerald-500/40 space-y-1.5">
+            <div class="flex items-center justify-between text-emerald-400">
+              <span>01. SOURCE</span>
+              <span>✓</span>
+            </div>
+            <div class="font-bold text-white">Git / GitHub</div>
+            <div class="text-[11px] text-slate-400">PR Checks &amp; IaC Lint</div>
+          </div>
+
+          <div id="stage-1" class="pipe-stage p-4 rounded-xl bg-slate-950 border border-emerald-500/40 space-y-1.5">
+            <div class="flex items-center justify-between text-emerald-400">
+              <span>02. DEVSECOPS</span>
+              <span>✓</span>
+            </div>
+            <div class="font-bold text-white">SAST &amp; Secrets</div>
+            <div class="text-[11px] text-slate-400">AI Container Patching</div>
+          </div>
+
+          <div id="stage-2" class="pipe-stage p-4 rounded-xl bg-slate-950 border border-emerald-500/40 space-y-1.5">
+            <div class="flex items-center justify-between text-emerald-400">
+              <span>03. BUILD</span>
+              <span>✓</span>
+            </div>
+            <div class="font-bold text-white">Docker / Cloud Build</div>
+            <div class="text-[11px] text-slate-400">Multi-Arch Immutable Image</div>
+          </div>
+
+          <div id="stage-3" class="pipe-stage p-4 rounded-xl bg-slate-950 border border-emerald-500/40 space-y-1.5">
+            <div class="flex items-center justify-between text-emerald-400">
+              <span>04. GITOPS DEPLOY</span>
+              <span>✓</span>
+            </div>
+            <div class="font-bold text-white">ArgoCD / Helm</div>
+            <div class="text-[11px] text-slate-400">Canary Rollout on GKE/EKS</div>
+          </div>
+
+          <div id="stage-4" class="pipe-stage p-4 rounded-xl bg-slate-950 border border-emerald-500/40 space-y-1.5">
+            <div class="flex items-center justify-between text-emerald-400">
+              <span>05. OBSERVE</span>
+              <span>✓</span>
+            </div>
+            <div class="font-bold text-white">Prometheus &amp; ELK</div>
+            <div class="text-[11px] text-slate-400">AI Triage &amp; Auto-Rollback</div>
+          </div>
+        </div>
+
+        <div id="pipeline-log" class="px-4 py-2.5 rounded-lg bg-slate-950 border border-slate-800/90 font-mono text-xs text-slate-400 flex items-center justify-between">
+          <span>Last deployment: <strong class="text-emerald-400">SUCCESS</strong> — build #418 deployed to GKE &amp; EKS with 0 downtime</span>
+          <span class="hidden sm:inline text-slate-500">MTTR: &lt; 4m</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Skills Section -->
+    <section id="skills" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Technical Stack &amp; Core Skills</h2>
+          <p class="text-slate-400 text-sm mt-1">Filter capabilities across cloud infrastructure, orchestration, MLOps, and security.</p>
+        </div>
+
+        <div id="skill-filters" class="flex flex-wrap gap-2">
+          <button onclick="filterSkills('all', this)" class="filter-btn px-3 py-1.5 rounded-lg accent-bg text-slate-950 text-xs font-bold cursor-pointer">All</button>
+          <button onclick="filterSkills('cloud', this)" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-800 text-xs font-medium hover:border-slate-700 cursor-pointer">Cloud &amp; K8s</button>
+          <button onclick="filterSkills('mlops', this)" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-800 text-xs font-medium hover:border-slate-700 cursor-pointer">AI &amp; MLOps</button>
+          <button onclick="filterSkills('cicd', this)" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-800 text-xs font-medium hover:border-slate-700 cursor-pointer">IaC &amp; GitOps</button>
+          <button onclick="filterSkills('obs', this)" class="filter-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-800 text-xs font-medium hover:border-slate-700 cursor-pointer">Observability &amp; Sec</button>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div data-cat="cloud" class="skill-card p-5 rounded-2xl bg-slate-900/75 border border-slate-800 space-y-3">
+          <div class="accent-text font-mono text-xs uppercase tracking-wider">Cloud Platforms &amp; FinOps</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-xs text-slate-200">AWS</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-xs text-slate-200">Google Cloud (GCP)</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-xs text-slate-200">Microsoft Azure</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-xs text-slate-200">Cloud FinOps</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-xs text-slate-200">VPC Endpoints</span>
+          </div>
+        </div>
+
+        <div data-cat="cloud" class="skill-card p-5 rounded-2xl bg-slate-900/75 border border-slate-800 space-y-3">
+          <div class="accent-text font-mono text-xs uppercase tracking-wider">Kubernetes &amp; Containers</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-xs text-slate-200">Kubernetes</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-xs text-slate-200">AWS EKS</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-xs text-slate-200">Google GKE</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-xs text-slate-200">Docker</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-xs text-slate-200">Helm</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-xs text-slate-200">Google Cloud Run</span>
+          </div>
+        </div>
+
+        <div data-cat="mlops" class="skill-card p-5 rounded-2xl bg-slate-900/75 border border-slate-800 space-y-3">
+          <div class="text-emerald-400 font-mono text-xs uppercase tracking-wider">AI Agents &amp; MLOps</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-xs text-slate-200">AI Agents</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-xs text-slate-200">Agentic Automation</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-xs text-slate-200">Kubeflow</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-xs text-slate-200">MLflow</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-xs text-slate-200">AWS SageMaker</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-xs text-slate-200">Databricks</span>
+          </div>
+        </div>
+
+        <div data-cat="cicd" class="skill-card p-5 rounded-2xl bg-slate-900/75 border border-slate-800 space-y-3">
+          <div class="text-purple-400 font-mono text-xs uppercase tracking-wider">IaC &amp; Scripting</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-xs text-slate-200">Terraform</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-xs text-slate-200">Ansible</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-xs text-slate-200">Python</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-xs text-slate-200">Bash Scripting</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-xs text-slate-200">Linux (Ubuntu/RHEL)</span>
+          </div>
+        </div>
+
+        <div data-cat="cicd" class="skill-card p-5 rounded-2xl bg-slate-900/75 border border-slate-800 space-y-3">
+          <div class="text-purple-400 font-mono text-xs uppercase tracking-wider">CI/CD &amp; GitOps</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-xs text-slate-200">ArgoCD</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-xs text-slate-200">GitHub Actions</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-xs text-slate-200">GitLab CI</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-xs text-slate-200">Google Cloud Build</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-xs text-slate-200">Jenkins</span>
+          </div>
+        </div>
+
+        <div data-cat="obs" class="skill-card p-5 rounded-2xl bg-slate-900/75 border border-slate-800 space-y-3">
+          <div class="text-amber-400 font-mono text-xs uppercase tracking-wider">Observability &amp; Security</div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-xs text-slate-200">Prometheus &amp; Grafana</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-xs text-slate-200">ELK / EFK Stack</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-xs text-slate-200">Datadog</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-xs text-slate-200">OpsGenie &amp; PagerDuty</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-xs text-slate-200">SAST &amp; Secret Scanning</span>
+            <span class="px-2.5 py-1 rounded-md bg-slate-800/90 text-xs text-slate-200">Container Remediation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="space-y-8">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">Professional Experience</h2>
+        <p class="text-slate-400 text-sm mt-1">7+ years scaling production infrastructure, CI/CD pipelines, and MLOps platforms.</p>
+      </div>
+
+      <div class="space-y-6 relative before:absolute before:inset-y-0 before:left-4 sm:before:left-6 before:w-px before:bg-slate-800">
+
+        <!-- Zoom -->
+        <div class="relative pl-11 sm:pl-16">
+          <span class="absolute left-2.5 sm:left-4.5 top-6 w-3 h-3 rounded-full accent-bg ring-4 ring-slate-950"></span>
+          <div class="p-6 rounded-2xl bg-slate-900/75 border border-slate-800 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="text-lg font-bold text-white">Senior DevOps Engineer (SDE-3)</h3>
+                <div class="accent-text font-medium text-sm">Zoom <span class="text-slate-500">•</span> <span class="text-slate-400">Bengaluru, India</span></div>
+              </div>
+              <span class="inline-block px-3 py-1 rounded-full accent-soft-bg border accent-border accent-text text-xs font-mono self-start">
+                Apr 2025 – Present
+              </span>
+            </div>
+            <ul class="space-y-2 text-sm text-slate-300 list-disc list-inside marker:text-sky-400">
+              <li>Configured end-to-end CI/CD pipelines for automated container builds and deployments on <strong class="text-white">Google Kubernetes Engine (GKE)</strong>.</li>
+              <li>Integrated and orchestrated <strong class="text-white">AI agents</strong> into DevOps workflows to automate routine operational tasks, incident triage, and deployment processes.</li>
+              <li>Engineered modular, reusable automation skills and self-service operational workflows adopted across cross-functional engineering teams.</li>
+              <li>Executed <strong class="text-white">Cloud FinOps</strong> and cost-optimization initiatives through resource right-sizing, reducing ongoing cloud spend.</li>
+              <li>Designed and implemented an <strong class="text-white">AI-powered solution</strong> to identify and remediate container vulnerabilities across production workloads.</li>
+              <li>Built end-to-end monitoring and observability using <strong class="text-white">Prometheus, Grafana</strong>, and internal telemetry tooling; managed production Kubernetes clusters across AWS and on-premises environments.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Hiver -->
+        <div class="relative pl-11 sm:pl-16">
+          <span class="absolute left-2.5 sm:left-4.5 top-6 w-3 h-3 rounded-full bg-slate-600 ring-4 ring-slate-950"></span>
+          <div class="p-6 rounded-2xl bg-slate-900/75 border border-slate-800 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="text-lg font-bold text-white">Senior DevOps Engineer (SDE-2)</h3>
+                <div class="accent-text font-medium text-sm">Hiver <span class="text-slate-500">•</span> <span class="text-slate-400">Bengaluru, India</span></div>
+              </div>
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-800 text-slate-300 text-xs font-mono self-start">
+                Jan 2024 – Mar 2025
+              </span>
+            </div>
+            <ul class="space-y-2 text-sm text-slate-300 list-disc list-inside marker:text-sky-400">
+              <li>Managed production workloads on <strong class="text-white">AWS EKS</strong>, supporting high uptime and reliability for customer-facing SaaS services.</li>
+              <li>Owned declarative infrastructure provisioning with <strong class="text-white">Terraform</strong>, enabling consistent, version-controlled multi-environment deployments.</li>
+              <li>Built end-to-end CI/CD pipelines with <strong class="text-white">GitHub Actions</strong> and GitOps deployments using <strong class="text-white">ArgoCD</strong>.</li>
+              <li>Implemented application and infrastructure monitoring with <strong class="text-white">ELK, Prometheus, and Grafana</strong>, alongside alerting via OpsGenie.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- CoffeeBeans Consulting -->
+        <div class="relative pl-11 sm:pl-16">
+          <span class="absolute left-2.5 sm:left-4.5 top-6 w-3 h-3 rounded-full bg-emerald-400 ring-4 ring-slate-950"></span>
+          <div class="p-6 rounded-2xl bg-slate-900/75 border border-slate-800 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="text-lg font-bold text-white">Senior DevOps Engineer | MLOps Engineer</h3>
+                <div class="text-emerald-400 font-medium text-sm">CoffeeBeans Consulting <span class="text-slate-500">•</span> <span class="text-slate-400">Bengaluru, India</span></div>
+              </div>
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-800 text-slate-300 text-xs font-mono self-start">
+                Feb 2020 – Jan 2024
+              </span>
+            </div>
+            <ul class="space-y-2 text-sm text-slate-300 list-disc list-inside marker:text-emerald-400">
+              <li>Deployed production workloads to <strong class="text-white">GCP</strong> using <strong class="text-white">Google Cloud Build</strong> and serverless <strong class="text-white">Cloud Run</strong> across multiple client engagements.</li>
+              <li>Configured and operated ML pipelines using <strong class="text-white">MLflow and Kubeflow</strong> on <strong class="text-white">Google Kubernetes Engine (GKE)</strong> and <strong class="text-white">AWS EKS</strong>.</li>
+              <li>Built end-to-end ML data pipelines with CI/CD via GitHub Actions, integrating <strong class="text-white">AWS SageMaker (Model Registry), Databricks, Kubeflow, and MLflow</strong>.</li>
+              <li>Reduced cross-network data transfer costs by <strong class="text-emerald-400">70%</strong> through architecture redesign and implementation of AWS VPC endpoints.</li>
+              <li>Led a full infrastructure migration from <strong class="text-white">AWS to Azure</strong> with minimal service disruption and implemented GitLab CI pipelines for SAST and secret scanning.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Scion Tax Solutions -->
+        <div class="relative pl-11 sm:pl-16">
+          <span class="absolute left-2.5 sm:left-4.5 top-6 w-3 h-3 rounded-full bg-slate-600 ring-4 ring-slate-950"></span>
+          <div class="p-6 rounded-2xl bg-slate-900/75 border border-slate-800 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="text-lg font-bold text-white">System Administrator</h3>
+                <div class="text-slate-300 font-medium text-sm">Scion Tax Solutions <span class="text-slate-500">•</span> <span class="text-slate-400">Srinagar, J&amp;K, India</span></div>
+              </div>
+              <span class="inline-block px-3 py-1 rounded-full bg-slate-800 text-slate-300 text-xs font-mono self-start">
+                Mar 2019 – Jan 2020
+              </span>
+            </div>
+            <p class="text-sm text-slate-300">
+              Managed AWS cloud infrastructure, automated backups, OS patching, scaling, cost optimization, security hardening, and on-premises Linux/Windows servers.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Architecture Highlights -->
+    <section id="architecture" class="space-y-6">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white">Key Engineering Highlights</h2>
+        <p class="text-slate-400 text-sm mt-1">Representative platform, MLOps, and automation initiatives delivered in production.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-slate-900/75 border border-slate-800 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <span class="text-xs font-mono accent-text">AI + DEVOPS AUTOMATION</span>
+            <h3 class="text-lg font-bold text-white">Agentic Triage &amp; Container Remediation</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Orchestrated AI agents and reusable operational skills to automate incident triage, deployment checks, and container vulnerability remediation across Kubernetes workloads.
+            </p>
+          </div>
+          <div class="text-xs font-mono text-slate-400 pt-2 border-t border-slate-800">Kubernetes • Python • AI Agents • Security</div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-900/75 border border-slate-800 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <span class="text-xs font-mono text-emerald-400">MULTI-CLOUD MLOPS</span>
+            <h3 class="text-lg font-bold text-white">Kubeflow &amp; MLflow on GKE / EKS</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Deployed scalable ML training and experiment-tracking platforms on GKE and EKS with centralized AWS SageMaker Model Registry and automated GitHub Actions CI/CD.
+            </p>
+          </div>
+          <div class="text-xs font-mono text-slate-400 pt-2 border-t border-slate-800">GKE • EKS • Kubeflow • MLflow • Cloud Run</div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-900/75 border border-slate-800 flex flex-col justify-between space-y-4">
+          <div class="space-y-2.5">
+            <span class="text-xs font-mono text-purple-400">FINOPS &amp; CLOUD MIGRATION</span>
+            <h3 class="text-lg font-bold text-white">70% Data-Transfer Cost Reduction</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Re-architected private network routing with AWS VPC endpoints to cut data transfer spend by 70%, alongside executing a zero-disruption AWS-to-Azure migration.
+            </p>
+          </div>
+          <div class="text-xs font-mono text-slate-400 pt-2 border-t border-slate-800">AWS VPC • Azure • Terraform • FinOps</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Certifications & Education -->
+    <section id="credentials" class="grid md:grid-cols-2 gap-6">
+      <div class="p-6 rounded-2xl bg-slate-900/75 border border-slate-800 space-y-4">
+        <h2 class="text-xl font-bold text-white">Certifications</h2>
+        <ul class="space-y-3 text-sm">
+          <li class="flex items-start justify-between gap-2">
+            <span class="font-semibold text-slate-200">AWS Certified Solutions Architect – Associate</span>
+            <span class="text-xs font-mono accent-text shrink-0">AWS / ACG</span>
+          </li>
+          <li class="flex items-start justify-between gap-2">
+            <span class="font-semibold text-slate-200">Microsoft Certified: Security, Compliance &amp; Identity Fundamentals</span>
+            <span class="text-xs font-mono accent-text shrink-0">Microsoft</span>
+          </li>
+          <li class="flex items-start justify-between gap-2">
+            <span class="font-semibold text-slate-200">Simplifying Data Pipelines with Apache Kafka</span>
+            <span class="text-xs font-mono text-slate-400 shrink-0">IBM</span>
+          </li>
+          <li class="flex items-start justify-between gap-2">
+            <span class="font-semibold text-slate-200">Docker Essentials: A Developer Introduction</span>
+            <span class="text-xs font-mono text-slate-400 shrink-0">IBM</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-slate-900/75 border border-slate-800 space-y-4">
+        <h2 class="text-xl font-bold text-white">Education</h2>
+        <div class="space-y-4 text-sm">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-slate-200">Master of Computer Applications (MCA)</span>
+              <span class="text-xs font-mono text-emerald-400">2016 – 2019</span>
+            </div>
+            <div class="text-slate-400 mt-0.5">University of Kashmir, India</div>
+          </div>
+          <div class="pt-3 border-t border-slate-800">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-bold text-slate-200">Bachelor of Computer Applications (BCA)</span>
+              <span class="text-xs font-mono text-slate-400">2013 – 2016</span>
+            </div>
+            <div class="text-slate-400 mt-0.5">University of Kashmir, India</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-slate-950/90 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div>© 2026 Wajahat Lateef • Senior DevOps &amp; MLOps Engineer</div>
+      <div class="flex items-center gap-4">
+        <a href="mailto:wajahatlatef@gmail.com" class="hover:text-white">wajahatlatef@gmail.com</a>
+        <span>•</span>
+        <a href="https://github.com/wajahatlateef" target="_blank" rel="noopener" class="hover:text-white">github.com/wajahatlateef</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 px-4 py-2.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+    Email copied: wajahatlatef@gmail.com
+  </div>
+
+  <script>
+    const outputs = {
+      k8s: `$ kubectl get nodes --all-clusters
+CLUSTER             CLOUD   STATUS   WORKLOADS
+-------             -----   ------   ---------
+zoom-gke-prod       GCP     Ready    Microservices + AI Agents
+zoom-eks-core       AWS     Ready    High-Throughput Core APIs
+hiver-eks-prod      AWS     Ready    Customer SaaS Workloads
+cb-mlops-gke        GCP     Ready    Kubeflow + MLflow Pipelines
+
+> Zero-downtime rolling updates: ACTIVE`,
+      tf: `$ terraform plan -out=prod.tfplan
+Refreshing state across AWS, GCP, and Azure modules...
+
+Plan: 0 to add, 0 to change, 0 to destroy.
+Drift Detection: 0 resources drifted.
+State Backend: S3 + DynamoDB Locking [ENCRYPTED]`,
+      argocd: `$ argocd app sync production-mesh
+TIMESTAMP           GROUP        KIND         NAME             STATUS
+2026-12-14T22:55Z   apps         Deployment   api-gateway      Synced
+2026-12-14T22:55Z   apps         Deployment   ai-remediator    Synced
+2026-12-14T22:55Z   networking   Ingress      tls-edge-router  Healthy
+
+Sync Status: Synced | Health Status: Healthy`,
+      mlops: `$ mlops --status --clusters=gke,eks
+COMPONENT           PLATFORM            ROLE
+---------           --------            ----
+Kubeflow            GKE & AWS EKS       End-to-end ML pipelines
+MLflow              GKE & AWS EKS       Experiment tracking & artifacts
+SageMaker           AWS                 Centralized Model Registry
+Cloud Run           GCP                 Serverless inference & APIs`
+    };
+
+    function runCommand(key, btn) {
+      document.getElementById('terminal-output').textContent = outputs[key];
+      document.querySelectorAll('.cmd-btn').forEach(b => {
+        b.className = 'cmd-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-mono hover:border-slate-500 cursor-pointer';
+      });
+      btn.className = 'cmd-btn px-2.5 py-1 rounded accent-soft-bg accent-text border accent-border text-[11px] font-mono cursor-pointer';
+    }
+
+    function setTheme(theme, btn) {
+      document.body.setAttribute('data-theme', theme);
+      document.querySelectorAll('.theme-btn').forEach(b => {
+        b.className = 'theme-btn px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800 cursor-pointer';
+      });
+      btn.className = 'theme-btn px-2 py-0.5 rounded accent-soft-bg accent-text border accent-border cursor-pointer';
+    }
+
+    function simulatePipeline() {
+      const stages = document.querySelectorAll('.pipe-stage');
+      const log = document.getElementById('pipeline-log');
+      const btn = document.getElementById('run-pipe-btn');
+      btn.disabled = true;
+      btn.textContent = 'Running...';
+
+      stages.forEach(s => {
+        s.classList.remove('border-emerald-500/40');
+        s.classList.add('border-slate-800', 'opacity-40');
+      });
+
+      const messages = [
+        'Stage 1/5: Checking Git commit & Terraform formatting...',
+        'Stage 2/5: Running SAST, secret scanning & AI container remediation...',
+        'Stage 3/5: Building multi-arch container image via Cloud Build...',
+        'Stage 4/5: ArgoCD syncing Helm release to GKE & EKS canary pods...',
+        'Last deployment: SUCCESS — build #419 verified by Prometheus health checks'
+      ];
+
+      stages.forEach((stage, idx) => {
+        setTimeout(() => {
+          stage.classList.remove('border-slate-800', 'opacity-40');
+          stage.classList.add('border-emerald-500/40');
+          log.innerHTML = `<span>${messages[idx]}</span><span class="hidden sm:inline text-emerald-400">STAGE ${idx + 1}/5 OK</span>`;
+          if (idx === stages.length - 1) {
+            btn.disabled = false;
+            btn.textContent = '▶ Trigger Pipeline Run';
+          }
+        }, (idx + 1) * 450);
+      });
+    }
+
+    function filterSkills(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.className = 'filter-btn px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 border border-slate-800 text-xs font-medium hover:border-slate-700 cursor-pointer';
+      });
+      btn.className = 'filter-btn px-3 py-1.5 rounded-lg accent-bg text-slate-950 text-xs font-bold cursor-pointer';
+
+      document.querySelectorAll('.skill-card').forEach(card => {
+        card.style.display = (category === 'all' || card.dataset.cat === category) ? 'block' : 'none';
+      });
+    }
+
+    function copyEmail() {
+      navigator.clipboard.writeText('wajahatlatef@gmail.com');
+      const toast = document.getElementById('toast');
+      toast.classList.remove('opacity-0');
+      setTimeout(() => toast.classList.add('opacity-0'), 2500);
+    }
+  </script>
+</body>
+</html>
