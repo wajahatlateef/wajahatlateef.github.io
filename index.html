@@ -3,8 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wajahat Lateef | Senior DevOps &amp; MLOps Engineer</title>
-  <meta name="description" content="Portfolio of Wajahat Lateef — Senior DevOps Engineer (SDE-3) specializing in Kubernetes, Cloud Infrastructure (AWS, GCP, Azure), Platform Engineering, and MLOps." />
+  <title>Wajahat Lateef | Senior DevOps &amp; MLOps Engineer (SDE-3)</title>
+  <meta name="description" content="Senior DevOps & MLOps Engineer (SDE-3) with 7+ years architecting multi-cloud infrastructure across AWS, GCP, and Azure, Kubernetes (EKS/GKE), Terraform, GitOps, and AI-driven automation." />
+
+  <!-- OpenGraph / LinkedIn / Slack Social Preview Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://wajahatlateef.github.io/" />
+  <meta property="og:title" content="Wajahat Lateef | Senior DevOps & MLOps Engineer (SDE-3)" />
+  <meta property="og:description" content="7+ years scaling production Kubernetes (EKS/GKE), multi-cloud infrastructure (AWS/GCP/Azure), Terraform, GitOps, FinOps (-70% data transfer costs), and MLOps platforms." />
+  <meta property="og:site_name" content="Wajahat Lateef — Cloud & Platform Engineering" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Wajahat Lateef | Senior DevOps & MLOps Engineer" />
+  <meta name="twitter:description" content="Multi-Cloud Infrastructure, Kubernetes (EKS/GKE), Terraform, GitOps & MLOps Portfolio." />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -64,38 +75,31 @@
     .accent-soft-bg { background-color: var(--accent-soft); }
     .accent-border { border-color: var(--accent-border); }
 
-    @keyframes pulse-line {
-      0%, 100% { opacity: 0.4; }
-      50% { opacity: 1; }
-    }
-    .pipeline-connector {
-      animation: pulse-line 2s infinite;
-    }
-
     @media print {
       body { background: #ffffff !important; color: #0f172a !important; }
-      header, #terminal-card, #pipeline-section, #skill-filters, #toast, #telemetry-bar { display: none !important; }
-      .bg-slate-900\/70, .bg-slate-900 { background: #f8fafc !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
+      header, #terminal-card, #pipeline-section, #skill-filters, #toast, #telemetry-bar, .case-toggle-btn { display: none !important; }
+      .case-details { display: block !important; }
+      .bg-slate-900\/75, .bg-slate-900, .bg-slate-950 { background: #f8fafc !important; border-color: #cbd5e1 !important; color: #0f172a !important; }
       .text-slate-300, .text-slate-400 { color: #334155 !important; }
     }
   </style>
 </head>
 <body data-theme="k8s" class="antialiased selection:bg-sky-500/30 selection:text-sky-200 grid-bg">
 
-  <!-- Top Live SRE Telemetry Strip -->
+  <!-- Top Reality-Accurate Portfolio Telemetry Strip -->
   <div id="telemetry-bar" class="bg-slate-950 border-b border-slate-800/90 text-[11px] font-mono text-slate-400">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-8 flex items-center justify-between overflow-x-auto whitespace-nowrap gap-6">
       <div class="flex items-center gap-4">
         <span class="flex items-center gap-1.5 text-emerald-400">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-          ALL SYSTEMS OPERATIONAL
+          AVAILABLE FOR SENIOR DEVOPS / MLOPS ROLES
         </span>
         <span class="text-slate-700">|</span>
-        <span>CLUSTER: <strong class="text-slate-200">gke-prod-eu-central1</strong></span>
+        <span>HOST: <strong class="text-slate-200">github-pages-cdn</strong></span>
         <span class="hidden sm:inline text-slate-700">|</span>
-        <span class="hidden sm:inline">UPTIME: <strong class="text-emerald-400">99.99%</strong></span>
+        <span class="hidden sm:inline">CERT: <strong class="accent-text">AWS Solutions Architect</strong></span>
       </div>
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2.5">
         <span class="text-slate-500">THEME:</span>
         <button onclick="setTheme('k8s', this)" class="theme-btn px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/40 cursor-pointer">K8s Blue</button>
         <button onclick="setTheme('grafana', this)" class="theme-btn px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-800 hover:text-emerald-300 cursor-pointer">Grafana Green</button>
@@ -113,10 +117,10 @@
       </a>
 
       <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
-        <a href="#pipeline-section" class="hover:text-white transition">CI/CD Pipeline</a>
+        <a href="#pipeline-section" class="hover:text-white transition">CI/CD Workflow</a>
         <a href="#skills" class="hover:text-white transition">Stack</a>
         <a href="#experience" class="hover:text-white transition">Experience</a>
-        <a href="#architecture" class="hover:text-white transition">Architecture</a>
+        <a href="#architecture" class="hover:text-white transition">Case Studies</a>
         <a href="#credentials" class="hover:text-white transition">Credentials</a>
       </nav>
 
@@ -125,7 +129,7 @@
           <svg class="w-3.5 h-3.5 accent-text" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
           <span>Copy Email</span>
         </button>
-        <a href="Wajahat_Lateef_Resume.pdf" target="_blank" class="px-3.5 py-1.5 rounded-lg accent-bg hover:opacity-90 text-slate-950 text-xs font-bold transition">
+        <a href="Wajahat_Lateef_Resume.pdf" target="_blank" title="Opens Wajahat_Lateef_Resume.pdf" class="px-3.5 py-1.5 rounded-lg accent-bg hover:opacity-90 text-slate-950 text-xs font-bold transition">
           Resume PDF
         </a>
       </div>
@@ -160,7 +164,7 @@
           <strong class="text-white">MLOps pipelines</strong>.
         </p>
 
-        <!-- SRE Metrics Cards -->
+        <!-- Impact Metrics -->
         <div class="grid grid-cols-3 gap-4 pt-2 max-w-lg">
           <div class="p-3.5 rounded-xl bg-slate-900/75 border border-slate-800">
             <div class="text-2xl font-bold text-white font-mono">7+ Yrs</div>
@@ -181,7 +185,7 @@
           <a href="mailto:wajahatlatef@gmail.com" class="px-4 py-2.5 rounded-lg bg-white text-slate-950 font-semibold hover:bg-slate-200 transition">
             wajahatlatef@gmail.com
           </a>
-          <a href="https://www.linkedin.com/in/wajahat-lateef-5a9308160/" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-medium transition">
+          <a href="https://linkedin.com/in/wajahatlateef-5a9308160" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-medium transition">
             LinkedIn ↗
           </a>
           <a href="https://github.com/wajahatlateef" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-medium transition">
@@ -193,7 +197,7 @@
         </div>
       </div>
 
-      <!-- Interactive CLI Terminal Card -->
+      <!-- Interactive Reference CLI Console -->
       <div id="terminal-card" class="lg:col-span-5">
         <div class="rounded-2xl bg-slate-900/95 border border-slate-800 shadow-2xl overflow-hidden">
           <div class="px-4 py-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
@@ -202,45 +206,45 @@
               <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
               <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
             </div>
-            <span class="text-xs font-mono text-slate-400">zsh — sre-console</span>
-            <span class="text-[10px] font-mono text-emerald-400">CONNECTED</span>
+            <span class="text-xs font-mono text-slate-400">zsh — stack-summary</span>
+            <span class="text-[10px] font-mono accent-text">INTERACTIVE</span>
           </div>
 
           <div class="p-3 border-b border-slate-800/80 flex flex-wrap gap-1.5 bg-slate-950/50">
-            <button onclick="runCommand('k8s', this)" class="cmd-btn px-2.5 py-1 rounded accent-soft-bg accent-text border accent-border text-[11px] font-mono cursor-pointer">kubectl get nodes</button>
-            <button onclick="runCommand('tf', this)" class="cmd-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-mono hover:border-slate-500 cursor-pointer">terraform plan</button>
-            <button onclick="runCommand('argocd', this)" class="cmd-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-mono hover:border-slate-500 cursor-pointer">argocd app sync</button>
-            <button onclick="runCommand('mlops', this)" class="cmd-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-mono hover:border-slate-500 cursor-pointer">mlops --status</button>
+            <button onclick="runCommand('k8s', this)" class="cmd-btn px-2.5 py-1 rounded accent-soft-bg accent-text border accent-border text-[11px] font-mono cursor-pointer">kubectl topology</button>
+            <button onclick="runCommand('tf', this)" class="cmd-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-mono hover:border-slate-500 cursor-pointer">terraform drift</button>
+            <button onclick="runCommand('argocd', this)" class="cmd-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-mono hover:border-slate-500 cursor-pointer">argocd gitops</button>
+            <button onclick="runCommand('mlops', this)" class="cmd-btn px-2.5 py-1 rounded bg-slate-800 text-slate-300 border border-slate-700 text-[11px] font-mono hover:border-slate-500 cursor-pointer">mlops stack</button>
           </div>
 
-          <pre id="terminal-output" class="p-5 font-mono text-xs text-slate-300 leading-relaxed overflow-x-auto min-h-[250px]">$ kubectl get nodes --all-clusters
-CLUSTER             CLOUD   STATUS   WORKLOADS
--------             -----   ------   ---------
-zoom-gke-prod       GCP     Ready    Microservices + AI Agents
-zoom-eks-core       AWS     Ready    High-Throughput Core APIs
-hiver-eks-prod      AWS     Ready    Customer SaaS Workloads
-cb-mlops-gke        GCP     Ready    Kubeflow + MLflow Pipelines
+          <pre id="terminal-output" class="p-5 font-mono text-xs text-slate-300 leading-relaxed overflow-x-auto min-h-[250px]">$ cat multi-cloud-topology.txt
+PROVIDER    ORCHESTRATION       WORKLOAD PROFILE
+--------    -------------       ----------------
+GCP         GKE, Cloud Run      Microservices, AI Agents, Kubeflow
+AWS         EKS, VPC, IAM       Core SaaS APIs, SageMaker Registry
+Azure       AKS, VMs            Migrated Enterprise Workloads
+On-Prem     Kubernetes, Linux   Hybrid Compute &amp; Observability
 
-> Zero-downtime rolling updates: ACTIVE</pre>
+> Strategy: Declarative IaC + Zero-Downtime Canary Releases</pre>
         </div>
       </div>
     </section>
 
-    <!-- Interactive CI/CD & GitOps Pipeline Visualizer -->
+    <!-- Reference CI/CD & DevSecOps Pipeline Simulator -->
     <section id="pipeline-section" class="space-y-6">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <div class="text-xs font-mono accent-text uppercase tracking-wider mb-1">Interactive DevOps Workflow</div>
+          <div class="text-xs font-mono accent-text uppercase tracking-wider mb-1">Reference Architecture Walkthrough</div>
           <h2 class="text-2xl sm:text-3xl font-bold text-white">End-to-End CI/CD &amp; DevSecOps Pipeline</h2>
         </div>
         <button onclick="simulatePipeline()" id="run-pipe-btn" class="px-4 py-2 rounded-lg accent-bg text-slate-950 font-mono text-xs font-bold hover:opacity-90 transition cursor-pointer self-start">
-          ▶ Trigger Pipeline Run
+          ▶ Simulate Pipeline Run
         </button>
       </div>
 
       <div class="p-6 rounded-2xl bg-slate-900/75 border border-slate-800 space-y-6">
         <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 items-center font-mono text-xs">
-          <div id="stage-0" class="pipe-stage p-4 rounded-xl bg-slate-950 border border-emerald-500/40 space-y-1.5">
+          <div class="pipe-stage p-4 rounded-xl bg-slate-950 border border-emerald-500/40 space-y-1.5">
             <div class="flex items-center justify-between text-emerald-400">
               <span>01. SOURCE</span>
               <span>✓</span>
@@ -249,7 +253,7 @@ cb-mlops-gke        GCP     Ready    Kubeflow + MLflow Pipelines
             <div class="text-[11px] text-slate-400">PR Checks &amp; IaC Lint</div>
           </div>
 
-          <div id="stage-1" class="pipe-stage p-4 rounded-xl bg-slate-950 border border-emerald-500/40 space-y-1.5">
+          <div class="pipe-stage p-4 rounded-xl bg-slate-950 border border-emerald-500/40 space-y-1.5">
             <div class="flex items-center justify-between text-emerald-400">
               <span>02. DEVSECOPS</span>
               <span>✓</span>
@@ -258,16 +262,16 @@ cb-mlops-gke        GCP     Ready    Kubeflow + MLflow Pipelines
             <div class="text-[11px] text-slate-400">AI Container Patching</div>
           </div>
 
-          <div id="stage-2" class="pipe-stage p-4 rounded-xl bg-slate-950 border border-emerald-500/40 space-y-1.5">
+          <div class="pipe-stage p-4 rounded-xl bg-slate-950 border border-emerald-500/40 space-y-1.5">
             <div class="flex items-center justify-between text-emerald-400">
               <span>03. BUILD</span>
               <span>✓</span>
             </div>
             <div class="font-bold text-white">Docker / Cloud Build</div>
-            <div class="text-[11px] text-slate-400">Multi-Arch Immutable Image</div>
+            <div class="text-[11px] text-slate-400">Immutable Multi-Arch Image</div>
           </div>
 
-          <div id="stage-3" class="pipe-stage p-4 rounded-xl bg-slate-950 border border-emerald-500/40 space-y-1.5">
+          <div class="pipe-stage p-4 rounded-xl bg-slate-950 border border-emerald-500/40 space-y-1.5">
             <div class="flex items-center justify-between text-emerald-400">
               <span>04. GITOPS DEPLOY</span>
               <span>✓</span>
@@ -276,7 +280,7 @@ cb-mlops-gke        GCP     Ready    Kubeflow + MLflow Pipelines
             <div class="text-[11px] text-slate-400">Canary Rollout on GKE/EKS</div>
           </div>
 
-          <div id="stage-4" class="pipe-stage p-4 rounded-xl bg-slate-950 border border-emerald-500/40 space-y-1.5">
+          <div class="pipe-stage p-4 rounded-xl bg-slate-950 border border-emerald-500/40 space-y-1.5">
             <div class="flex items-center justify-between text-emerald-400">
               <span>05. OBSERVE</span>
               <span>✓</span>
@@ -287,8 +291,8 @@ cb-mlops-gke        GCP     Ready    Kubeflow + MLflow Pipelines
         </div>
 
         <div id="pipeline-log" class="px-4 py-2.5 rounded-lg bg-slate-950 border border-slate-800/90 font-mono text-xs text-slate-400 flex items-center justify-between">
-          <span>Last deployment: <strong class="text-emerald-400">SUCCESS</strong> — build #418 deployed to GKE &amp; EKS with 0 downtime</span>
-          <span class="hidden sm:inline text-slate-500">MTTR: &lt; 4m</span>
+          <span>Reference workflow: <strong class="text-emerald-400">READY</strong> — automated security gates + GitOps progressive delivery</span>
+          <span class="hidden sm:inline text-slate-500">Zero-Downtime Rollout</span>
         </div>
       </div>
     </section>
@@ -405,12 +409,12 @@ cb-mlops-gke        GCP     Ready    Kubeflow + MLflow Pipelines
               </span>
             </div>
             <ul class="space-y-2 text-sm text-slate-300 list-disc list-inside marker:text-sky-400">
-              <li>Configured end-to-end CI/CD pipelines for automated container builds and deployments on <strong class="text-white">Google Kubernetes Engine (GKE)</strong>.</li>
-              <li>Integrated and orchestrated <strong class="text-white">AI agents</strong> into DevOps workflows to automate routine operational tasks, incident triage, and deployment processes.</li>
-              <li>Engineered modular, reusable automation skills and self-service operational workflows adopted across cross-functional engineering teams.</li>
-              <li>Executed <strong class="text-white">Cloud FinOps</strong> and cost-optimization initiatives through resource right-sizing, reducing ongoing cloud spend.</li>
-              <li>Designed and implemented an <strong class="text-white">AI-powered solution</strong> to identify and remediate container vulnerabilities across production workloads.</li>
-              <li>Built end-to-end monitoring and observability using <strong class="text-white">Prometheus, Grafana</strong>, and internal telemetry tooling; managed production Kubernetes clusters across AWS and on-premises environments.</li>
+              <li>Configured end-to-end CI/CD pipelines for automated container builds and zero-downtime deployments on <strong class="text-white">Google Kubernetes Engine (GKE)</strong>, streamlining multi-environment releases.</li>
+              <li>Integrated and orchestrated <strong class="text-white">AI agents</strong> into DevOps workflows to automate routine operational tasks, incident triage, and deployment checks, significantly reducing manual engineering toil.</li>
+              <li>Engineered modular, reusable automation capabilities and self-service operational workflows adopted across cross-functional engineering teams to standardize troubleshooting.</li>
+              <li>Executed <strong class="text-white">Cloud FinOps</strong> and cost-optimization initiatives through compute right-sizing and infrastructure efficiency tuning, measurably reducing ongoing cloud spend.</li>
+              <li>Designed and implemented an <strong class="text-white">AI-powered solution</strong> to automatically detect and remediate container vulnerabilities across production workloads.</li>
+              <li>Built end-to-end monitoring and observability using <strong class="text-white">Prometheus, Grafana</strong>, and internal telemetry tooling, cutting alert noise and improving incident detection across AWS and on-premises Kubernetes clusters.</li>
             </ul>
           </div>
         </div>
@@ -429,10 +433,10 @@ cb-mlops-gke        GCP     Ready    Kubeflow + MLflow Pipelines
               </span>
             </div>
             <ul class="space-y-2 text-sm text-slate-300 list-disc list-inside marker:text-sky-400">
-              <li>Managed production workloads on <strong class="text-white">AWS EKS</strong>, supporting high uptime and reliability for customer-facing SaaS services.</li>
-              <li>Owned declarative infrastructure provisioning with <strong class="text-white">Terraform</strong>, enabling consistent, version-controlled multi-environment deployments.</li>
-              <li>Built end-to-end CI/CD pipelines with <strong class="text-white">GitHub Actions</strong> and GitOps deployments using <strong class="text-white">ArgoCD</strong>.</li>
-              <li>Implemented application and infrastructure monitoring with <strong class="text-white">ELK, Prometheus, and Grafana</strong>, alongside alerting via OpsGenie.</li>
+              <li>Managed production microservices on <strong class="text-white">AWS EKS</strong>, maintaining high availability and auto-scaling reliability for customer-facing SaaS workloads.</li>
+              <li>Owned declarative infrastructure provisioning with <strong class="text-white">Terraform</strong>, eliminating configuration drift across staging and production environments.</li>
+              <li>Built automated CI/CD pipelines with <strong class="text-white">GitHub Actions</strong> and declarative GitOps deployments using <strong class="text-white">ArgoCD</strong> and Helm charts.</li>
+              <li>Implemented centralized logging, metrics, and incident escalation with <strong class="text-white">ELK, Prometheus, Grafana, and OpsGenie</strong> to accelerate root-cause analysis.</li>
             </ul>
           </div>
         </div>
@@ -482,25 +486,41 @@ cb-mlops-gke        GCP     Ready    Kubeflow + MLflow Pipelines
       </div>
     </section>
 
-    <!-- Architecture Highlights -->
+    <!-- Architecture Case Studies (Expandable Problem -> Architecture -> Outcome) -->
     <section id="architecture" class="space-y-6">
-      <div>
-        <h2 class="text-2xl sm:text-3xl font-bold text-white">Key Engineering Highlights</h2>
-        <p class="text-slate-400 text-sm mt-1">Representative platform, MLOps, and automation initiatives delivered in production.</p>
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white">Architecture Case Studies</h2>
+          <p class="text-slate-400 text-sm mt-1">Click any card to inspect the bottleneck, architecture flow, and engineering trade-offs.</p>
+        </div>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-6">
+      <div class="grid md:grid-cols-3 gap-6 items-start">
+        <!-- Case Study 1 -->
         <div class="p-6 rounded-2xl bg-slate-900/75 border border-slate-800 flex flex-col justify-between space-y-4">
           <div class="space-y-2.5">
-            <span class="text-xs font-mono accent-text">AI + DEVOPS AUTOMATION</span>
+            <span class="text-xs font-mono accent-text">AI + DEVSECOPS AUTOMATION</span>
             <h3 class="text-lg font-bold text-white">Agentic Triage &amp; Container Remediation</h3>
             <p class="text-sm text-slate-300 leading-relaxed">
               Orchestrated AI agents and reusable operational skills to automate incident triage, deployment checks, and container vulnerability remediation across Kubernetes workloads.
             </p>
           </div>
-          <div class="text-xs font-mono text-slate-400 pt-2 border-t border-slate-800">Kubernetes • Python • AI Agents • Security</div>
+
+          <div id="case-0" class="case-details hidden pt-3 border-t border-slate-800/80 space-y-2.5 text-xs text-slate-300">
+            <div><strong class="text-white">Bottleneck:</strong> Manual CVE triage and repetitive alert investigation slowed release velocity across containerized services.</div>
+            <div><strong class="text-white">Architecture:</strong> Scanner Findings → AI Agent Context Enrichment → Automated Base-Image / Dependency PR → CI Verification → Canary Rollout.</div>
+            <div><strong class="text-white">Trade-off:</strong> Human-in-the-loop PR approval preserved production safety while eliminating repetitive manual patching toil.</div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-800 flex items-center justify-between gap-2">
+            <span class="text-[11px] font-mono text-slate-400">K8s • Python • AI Agents</span>
+            <button onclick="toggleCase('case-0', this)" class="case-toggle-btn text-xs font-mono accent-text hover:underline cursor-pointer">
+              + View Architecture
+            </button>
+          </div>
         </div>
 
+        <!-- Case Study 2 -->
         <div class="p-6 rounded-2xl bg-slate-900/75 border border-slate-800 flex flex-col justify-between space-y-4">
           <div class="space-y-2.5">
             <span class="text-xs font-mono text-emerald-400">MULTI-CLOUD MLOPS</span>
@@ -509,9 +529,22 @@ cb-mlops-gke        GCP     Ready    Kubeflow + MLflow Pipelines
               Deployed scalable ML training and experiment-tracking platforms on GKE and EKS with centralized AWS SageMaker Model Registry and automated GitHub Actions CI/CD.
             </p>
           </div>
-          <div class="text-xs font-mono text-slate-400 pt-2 border-t border-slate-800">GKE • EKS • Kubeflow • MLflow • Cloud Run</div>
+
+          <div id="case-1" class="case-details hidden pt-3 border-t border-slate-800/80 space-y-2.5 text-xs text-slate-300">
+            <div><strong class="text-white">Bottleneck:</strong> Data science teams lacked reproducible training pipelines, artifact lineage, and automated model promotion across AWS and GCP.</div>
+            <div><strong class="text-white">Architecture:</strong> GitHub Actions → Kubeflow Pipelines on GKE/EKS → MLflow Tracking → SageMaker Model Registry → Cloud Run / K8s Serving.</div>
+            <div><strong class="text-white">Trade-off:</strong> Standardized Helm charts and shared object storage allowed teams to run portable pipelines across both clouds.</div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-800 flex items-center justify-between gap-2">
+            <span class="text-[11px] font-mono text-slate-400">GKE • EKS • Kubeflow • MLflow</span>
+            <button onclick="toggleCase('case-1', this)" class="case-toggle-btn text-xs font-mono text-emerald-400 hover:underline cursor-pointer">
+              + View Architecture
+            </button>
+          </div>
         </div>
 
+        <!-- Case Study 3 -->
         <div class="p-6 rounded-2xl bg-slate-900/75 border border-slate-800 flex flex-col justify-between space-y-4">
           <div class="space-y-2.5">
             <span class="text-xs font-mono text-purple-400">FINOPS &amp; CLOUD MIGRATION</span>
@@ -520,7 +553,19 @@ cb-mlops-gke        GCP     Ready    Kubeflow + MLflow Pipelines
               Re-architected private network routing with AWS VPC endpoints to cut data transfer spend by 70%, alongside executing a zero-disruption AWS-to-Azure migration.
             </p>
           </div>
-          <div class="text-xs font-mono text-slate-400 pt-2 border-t border-slate-800">AWS VPC • Azure • Terraform • FinOps</div>
+
+          <div id="case-2" class="case-details hidden pt-3 border-t border-slate-800/80 space-y-2.5 text-xs text-slate-300">
+            <div><strong class="text-white">Bottleneck:</strong> High-throughput container image pulls and storage traffic routed through NAT Gateways generated excessive cross-network egress charges.</div>
+            <div><strong class="text-white">Architecture:</strong> Private Subnets → Gateway &amp; Interface VPC Endpoints (S3, ECR, Logs) → Direct AWS Backbone Routing + Terraform Modules.</div>
+            <div><strong class="text-white">Outcome:</strong> Cut data transfer costs by 70% while simultaneously tightening security by removing public internet egress paths.</div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-800 flex items-center justify-between gap-2">
+            <span class="text-[11px] font-mono text-slate-400">AWS VPC • Azure • Terraform</span>
+            <button onclick="toggleCase('case-2', this)" class="case-toggle-btn text-xs font-mono text-purple-400 hover:underline cursor-pointer">
+              + View Architecture
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -591,33 +636,30 @@ cb-mlops-gke        GCP     Ready    Kubeflow + MLflow Pipelines
 
   <script>
     const outputs = {
-      k8s: `$ kubectl get nodes --all-clusters
-CLUSTER             CLOUD   STATUS   WORKLOADS
--------             -----   ------   ---------
-zoom-gke-prod       GCP     Ready    Microservices + AI Agents
-zoom-eks-core       AWS     Ready    High-Throughput Core APIs
-hiver-eks-prod      AWS     Ready    Customer SaaS Workloads
-cb-mlops-gke        GCP     Ready    Kubeflow + MLflow Pipelines
+      k8s: `$ cat multi-cloud-topology.txt
+PROVIDER    ORCHESTRATION       WORKLOAD PROFILE
+--------    -------------       ----------------
+GCP         GKE, Cloud Run      Microservices, AI Agents, Kubeflow
+AWS         EKS, VPC, IAM       Core SaaS APIs, SageMaker Registry
+Azure       AKS, VMs            Migrated Enterprise Workloads
+On-Prem     Kubernetes, Linux   Hybrid Compute & Observability
 
-> Zero-downtime rolling updates: ACTIVE`,
-      tf: `$ terraform plan -out=prod.tfplan
-Refreshing state across AWS, GCP, and Azure modules...
-
-Plan: 0 to add, 0 to change, 0 to destroy.
-Drift Detection: 0 resources drifted.
-State Backend: S3 + DynamoDB Locking [ENCRYPTED]`,
-      argocd: `$ argocd app sync production-mesh
-TIMESTAMP           GROUP        KIND         NAME             STATUS
-2026-12-14T22:55Z   apps         Deployment   api-gateway      Synced
-2026-12-14T22:55Z   apps         Deployment   ai-remediator    Synced
-2026-12-14T22:55Z   networking   Ingress      tls-edge-router  Healthy
-
-Sync Status: Synced | Health Status: Healthy`,
-      mlops: `$ mlops --status --clusters=gke,eks
-COMPONENT           PLATFORM            ROLE
----------           --------            ----
-Kubeflow            GKE & AWS EKS       End-to-end ML pipelines
-MLflow              GKE & AWS EKS       Experiment tracking & artifacts
+> Strategy: Declarative IaC + Zero-Downtime Canary Releases`,
+      tf: `$ terraform-practices --summary
+- Modular, reusable Terraform modules across AWS, GCP & Azure
+- Remote state management with locking & environment isolation
+- Automated PR validation (fmt, validate, plan) in CI pipelines
+- Zero-drift declarative infrastructure lifecycle`,
+      argocd: `$ gitops-delivery --workflow
+1. Git commit triggers CI build, SAST & secret scanning
+2. Immutable multi-arch container pushed to registry
+3. Helm chart values updated declaratively in Git
+4. ArgoCD reconciles desired state with progressive canary rollout`,
+      mlops: `$ mlops-architecture --components
+COMPONENT           PLATFORM            PURPOSE
+---------           --------            -------
+Kubeflow            GKE & AWS EKS       End-to-end ML training pipelines
+MLflow              GKE & AWS EKS       Experiment & artifact tracking
 SageMaker           AWS                 Centralized Model Registry
 Cloud Run           GCP                 Serverless inference & APIs`
     };
@@ -638,12 +680,19 @@ Cloud Run           GCP                 Serverless inference & APIs`
       btn.className = 'theme-btn px-2 py-0.5 rounded accent-soft-bg accent-text border accent-border cursor-pointer';
     }
 
+    function toggleCase(id, btn) {
+      const el = document.getElementById(id);
+      const isHidden = el.classList.contains('hidden');
+      el.classList.toggle('hidden');
+      btn.textContent = isHidden ? '− Hide Architecture' : '+ View Architecture';
+    }
+
     function simulatePipeline() {
       const stages = document.querySelectorAll('.pipe-stage');
       const log = document.getElementById('pipeline-log');
       const btn = document.getElementById('run-pipe-btn');
       btn.disabled = true;
-      btn.textContent = 'Running...';
+      btn.textContent = 'Simulating...';
 
       stages.forEach(s => {
         s.classList.remove('border-emerald-500/40');
@@ -651,21 +700,21 @@ Cloud Run           GCP                 Serverless inference & APIs`
       });
 
       const messages = [
-        'Stage 1/5: Checking Git commit & Terraform formatting...',
-        'Stage 2/5: Running SAST, secret scanning & AI container remediation...',
-        'Stage 3/5: Building multi-arch container image via Cloud Build...',
-        'Stage 4/5: ArgoCD syncing Helm release to GKE & EKS canary pods...',
-        'Last deployment: SUCCESS — build #419 verified by Prometheus health checks'
+        'Stage 1/5: Running Git PR checks & Terraform formatting validation...',
+        'Stage 2/5: Executing SAST, secret scanning & AI container vulnerability checks...',
+        'Stage 3/5: Building immutable container image via Cloud Build / Docker...',
+        'Stage 4/5: ArgoCD syncing Helm chart to GKE & EKS canary pods...',
+        'Reference workflow: VERIFIED — progressive canary rollout & telemetry checks passed'
       ];
 
       stages.forEach((stage, idx) => {
         setTimeout(() => {
           stage.classList.remove('border-slate-800', 'opacity-40');
           stage.classList.add('border-emerald-500/40');
-          log.innerHTML = `<span>${messages[idx]}</span><span class="hidden sm:inline text-emerald-400">STAGE ${idx + 1}/5 OK</span>`;
+          log.innerHTML = `<span>${messages[idx]}</span><span class="hidden sm:inline text-emerald-400">STEP ${idx + 1}/5 OK</span>`;
           if (idx === stages.length - 1) {
             btn.disabled = false;
-            btn.textContent = '▶ Trigger Pipeline Run';
+            btn.textContent = '▶ Simulate Pipeline Run';
           }
         }, (idx + 1) * 450);
       });
